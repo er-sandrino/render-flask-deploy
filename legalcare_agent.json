@@ -1,0 +1,77 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "LegalCare Advisor API",
+    "description": "A simple OpenAPI specification for the LegalCare Advisor agent. This API provides summarized caregiving and legal information to help caregivers navigate long-term care and legal matters.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://example.com",
+      "description": "Placeholder server URL (replace with your deployed API)"
+    }
+  ],
+  "paths": {
+    "/legalcare/info": {
+      "get": {
+        "summary": "Retrieve caregiving legal information",
+        "operationId": "getLegalCareInfo",
+        "description": "Returns a list of legal and caregiving resources summarized by the LegalCare Advisor agent.",
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "knowledge_base": {
+                      "type": "array",
+                      "description": "List of summarized caregiving legal resources",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "source": {
+                            "type": "string",
+                            "description": "URL of the source document",
+                            "example": "https://www.usa.gov/legal-aid"
+                          },
+                          "summary": {
+                            "type": "string",
+                            "description": "Summary of the legal or caregiving resource",
+                            "example": "Programs and organizations that give free or low-cost legal advice to caregivers."
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "default": {
+                    "value": {
+                      "knowledge_base": [
+                        {
+                          "source": "https://www.usa.gov/legal-aid",
+                          "summary": "Programs and organizations that give free or low-cost legal advice to caregivers."
+                        },
+                        {
+                          "source": "https://www.nia.nih.gov/health/long-term-care",
+                          "summary": "Guidance on long-term care options, including planning, costs, and Medicaid support."
+                        },
+                        {
+                          "source": "https://www.caregiver.org/",
+                          "summary": "Resources and educational materials for family caregivers."
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {}
+}
